@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sakshi 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #e8a0b0;
+    --deep-rose: #c0637a;
+    --blush: #f9ecef;
+    --burgundy: #8b2252;
+    --soft-pink: #f4d6de;
+    --cream: #fdf6f0;
+    --warm-white: #fff9f9;
+    --text-dark: #3a1a25;
+    --text-mid: #7a3a50;
+    --gold: #c9936a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* PETALS */
+  .petals { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+  .petal {
+    position: absolute; top: -30px; font-size: 18px;
+    animation: fallDown linear infinite; opacity: 0.6;
+  }
+  @keyframes fallDown {
+    0% { transform: translateY(-30px) rotate(0deg); opacity: 0.7; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(253,246,240,0.93);
+    backdrop-filter: blur(8px);
+    padding: 14px 24px;
+    display: flex; justify-content: center; gap: 28px;
+    border-bottom: 1px solid var(--soft-pink);
+  }
+  nav a {
+    text-decoration: none; color: var(--text-mid);
+    font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+    font-weight: 400; transition: color 0.3s;
+  }
+  nav a:hover { color: var(--deep-rose); }
+
+  section { position: relative; z-index: 1; }
+
+  /* HERO */
+  #home {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #fdf0f3 0%, #f9e0ea 50%, #f5d0e0 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 100px 24px 60px;
+  }
+  .hero-badge {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--deep-rose); margin-bottom: 24px; opacity: 0.8;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(54px, 14vw, 100px);
+    font-weight: 400; color: var(--burgundy);
+    line-height: 1.05; margin-bottom: 10px; letter-spacing: -1px;
+  }
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: clamp(16px, 4vw, 22px);
+    color: var(--text-mid); margin-bottom: 40px; font-weight: 400;
+  }
+  .hero-quote {
+    max-width: 480px; font-size: 15px; color: var(--text-mid);
+    line-height: 1.9; font-weight: 300; margin-bottom: 50px;
+  }
+  .scroll-hint {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--rose); animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+  /* QUOTES */
+  #quotes { background: var(--warm-white); padding: 90px 24px; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 6vw, 42px); font-weight: 400;
+    color: var(--burgundy); text-align: center; margin-bottom: 10px;
+  }
+  .section-line {
+    width: 60px; height: 2px; background: var(--rose);
+    margin: 0 auto 60px; border-radius: 2px;
+  }
+  .quotes-grid {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+  }
+  .quote-card {
+    background: var(--blush);
+    border: 1px solid var(--soft-pink);
+    border-radius: 16px; padding: 32px 28px;
+    position: relative; transition: transform 0.3s;
+  }
+  .quote-card:hover { transform: translateY(-4px); }
+  .quote-card::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 72px; color: var(--rose); opacity: 0.5;
+    position: absolute; top: 8px; left: 18px; line-height: 1;
+  }
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 15px; color: var(--text-dark);
+    line-height: 1.85; padding-top: 24px;
+  }
+
+  /* MEMORIES */
+  #memories {
+    background: linear-gradient(180deg, #f9ecef 0%, #f5d0e0 100%);
+    padding: 90px 24px;
+  }
+  .memories-grid {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .memory-slot {
+    border-radius: 16px; overflow: hidden;
+    aspect-ratio: 4/5; position: relative;
+    background: var(--soft-pink);
+    box-shadow: 0 8px 32px rgba(139,34,82,0.12);
+    transition: transform 0.3s;
+  }
+  .memory-slot:hover { transform: scale(1.02); }
+  .memory-slot img,
+  .memory-slot video {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block;
+  }
+  .memory-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(139,34,82,0.65));
+    padding: 36px 16px 16px;
+    color: white; font-size: 13px; letter-spacing: 1.5px;
+    text-transform: uppercase; text-align: center;
+    font-weight: 300;
+  }
+  /* placeholder shown when no real photo yet */
+  .memory-ph {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #f4d6de, #f9ecef);
+    color: var(--text-mid); gap: 10px;
+  }
+  .memory-ph span { font-size: 40px; }
+  .memory-ph p { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.7; }
+
+  /* QUESTION */
+  #question {
+    min-height: 80vh; background: var(--warm-white);
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center; padding: 90px 24px;
+  }
+  .question-heart {
+    font-size: 60px; margin-bottom: 30px;
+    animation: heartbeat 1.5s ease infinite;
+  }
+  @keyframes heartbeat {
+    0%,100%{transform:scale(1)} 14%{transform:scale(1.2)} 28%{transform:scale(1)} 42%{transform:scale(1.1)} 70%{transform:scale(1)}
+  }
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 5vw, 36px); color: var(--burgundy);
+    line-height: 1.4; max-width: 600px; margin-bottom: 16px; font-weight: 400;
+  }
+  .question-sub {
+    font-size: 14px; color: var(--text-mid); margin-bottom: 50px;
+    font-style: italic; font-weight: 300;
+  }
+  .btn-row { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .btn-yes, .btn-no {
+    padding: 16px 48px; border-radius: 50px;
+    font-size: 18px; font-weight: 400; cursor: pointer;
+    border: none; transition: all 0.3s; letter-spacing: 1px;
+    font-family: 'Playfair Display', serif; font-style: italic;
+  }
+  .btn-yes {
+    background: linear-gradient(135deg, var(--deep-rose), var(--burgundy));
+    color: white; box-shadow: 0 8px 24px rgba(192,99,122,0.4);
+  }
+  .btn-yes:hover { transform: scale(1.06); box-shadow: 0 12px 32px rgba(192,99,122,0.5); }
+  .btn-no {
+    background: transparent; color: var(--text-mid);
+    border: 1.5px solid var(--rose);
+  }
+  .btn-no:hover { background: var(--blush); }
+
+  /* CONFESSION */
+  #confession {
+    display: none;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #f9ecef, #f0c8d8, #e8a0b0);
+    flex-direction: column; align-items: center;
+    justify-content: center; text-align: center; padding: 80px 24px;
+  }
+  #confession.show { display: flex; }
+  .confession-photo {
+    width: clamp(200px, 55vw, 300px);
+    height: clamp(200px, 55vw, 300px);
+    border-radius: 50%; object-fit: cover;
+    border: 6px solid white;
+    box-shadow: 0 20px 60px rgba(139,34,82,0.25);
+    margin-bottom: 36px;
+  }
+  /* shown when no photo set */
+  .confession-photo-ph {
+    width: clamp(200px, 55vw, 300px);
+    height: clamp(200px, 55vw, 300px);
+    border-radius: 50%;
+    background: var(--soft-pink);
+    border: 6px solid white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px; margin-bottom: 36px;
+    box-shadow: 0 20px 60px rgba(139,34,82,0.2);
+  }
+  .confession-years {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--deep-rose); margin-bottom: 16px; opacity: 0.9;
+  }
+  .confession-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 6vw, 44px);
+    color: var(--burgundy); margin-bottom: 40px; font-weight: 400;
+  }
+  .confession-letter {
+    max-width: 580px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: clamp(15px, 3.5vw, 17px);
+    color: var(--text-dark); line-height: 2.1; text-align: left;
+    background: rgba(255,255,255,0.65);
+    border-left: 3px solid var(--rose);
+    padding: 32px 32px 32px 38px;
+    border-radius: 0 14px 14px 0;
+    margin-bottom: 40px;
+  }
+  .confession-letter p + p { margin-top: 20px; }
+  .confession-sign {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; color: var(--burgundy); opacity: 0.75;
+    font-style: italic;
+  }
+
+  /* CONFETTI */
+  .confetti-piece {
+    position: fixed; top: -10px; z-index: 999;
+    width: 10px; height: 10px; border-radius: 2px;
+    animation: confettiFall 3s linear forwards;
+    pointer-events: none;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  footer {
+    text-align: center; padding: 40px 24px;
+    background: var(--blush);
+    font-size: 12px; color: var(--text-mid);
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 480px) {
+    nav { gap: 16px; padding: 12px 14px; }
+    nav a { font-size: 11px; letter-spacing: 1px; }
+    .btn-yes, .btn-no { padding: 14px 34px; font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="petals" id="petals"></div>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#quotes">Feelings</a>
+  <a href="#memories">Memories</a>
+  <a href="#question">The Question</a>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <p class="hero-badge">✦ a letter from the heart ✦</p>
+  <h1 class="hero-name">Sakshi</h1>
+  <p class="hero-subtitle">the name I never stop saying in my heart</p>
+  <p class="hero-quote">
+    There are some people who walk into your life quietly<br>
+    and before you know it, they've become the reason<br>
+    you look forward to each ordinary day.
+  </p>
+  <p class="scroll-hint">↓ scroll to feel it ↓</p>
+</section>
+
+<!-- QUOTES -->
+<section id="quotes">
+  <h2 class="section-title">What I feel, but never said</h2>
+  <div class="section-line"></div>
+  <div class="quotes-grid">
+
+    <div class="quote-card">
+      <p class="quote-text">You were never mine, and yet somehow, you became the most important person in my universe. That is the cruelty and the beauty of loving someone in silence.</p>
+    </div>
+
+    <div class="quote-card">
+      <p class="quote-text">I practiced a thousand ways to tell you how I feel, but every time I saw you smile, I forgot every single word. Some things are simply too big for language.</p>
+    </div>
+
+    <div class="quote-card">
+      <p class="quote-text">We had something real once — and losing it didn't make me stop loving you. It only made me realise how deeply I did.</p>
+    </div>
+
+    <div class="quote-card">
+      <p class="quote-text">One-sided love is the purest kind. It asks for nothing, expects nothing, and yet gives everything. I gave you a part of me you never knew existed.</p>
+    </div>
+
+    <div class="quote-card">
+      <p class="quote-text">You have this way of laughing that makes the whole room feel warmer. I have been standing outside that warmth for years now, and I don't regret a single moment of it.</p>
+    </div>
+
+    <div class="quote-card">
+      <p class="quote-text">Some breakups end a chapter. Ours ended a chapter but not the feeling. I closed the book, Sakshi, but I never stopped reading your name in my mind.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- MEMORIES -->
+<section id="memories">
+  <h2 class="section-title">Moments I treasure</h2>
+  <div class="section-line"></div>
+  <div class="memories-grid">
+
+    <!--
+      HOW TO ADD YOUR PHOTOS:
+      Replace the placeholder divs below with:
+        <img src="your-photo-1.jpg" alt="Memory">
+      or for video:
+        <video src="your-video.mp4" autoplay loop muted playsinline></video>
+      Put your image/video files in the same folder as this HTML file.
+    -->
+
+    <div class="memory-slot">
+      <!-- REPLACE THIS with: <img src="photo1.jpg" alt="Memory"> -->
+      <img src="Memories/IMG_7467.PNG" alt="Memory">
+    </div>
+
+    <div class="memory-slot">
+      <!-- REPLACE THIS with: <img src="photo2.jpg" alt="Memory"> -->
+      <!-- <div class="memory-ph"><span>🌸</span><p>Add photo 2</p></div>
+      <div class="memory-overlay">Together</div> -->
+      <img src="Memories/f0607cf4-70d2-4611-a1ee-43bb5795e004.JPG" alt="Memory">
+    </div>
+
+    <div class="memory-slot">
+      <!-- REPLACE THIS with: <img src="photo3.jpg" alt="Memory"> -->
+      <img src="Memories/IMG_7493.JPG" alt="Memory">
+    </div>
+
+    <div class="memory-slot">
+      <!-- REPLACE THIS with: <img src="photo4.jpg" alt="Memory"> OR <video src="video.mp4" autoplay loop muted playsinline></video> -->
+      <video src="Memories/21382823-1FF7-4096-9C5E-0F10B3B7A70A.MP4" autoplay loop muted playsinline></video>
+    </div>
+
+  </div>
+</section>
+
+<!-- QUESTION -->
+<section id="question">
+  <div class="question-heart">💗</div>
+  <h2 class="question-text">Sakshi, do you still feel anything — even just a little?</h2>
+  <p class="question-sub">Years of quiet feelings, and this is all I ever wanted to ask you.</p>
+  <div class="btn-row">
+    <button class="btn-yes" onclick="showConfession()">Yes 💗</button>
+    <button class="btn-no" id="noBtn" onclick="noBecomesYes()">No 🙈</button>
+  </div>
+</section>
+
+<!-- CONFESSION -->
+<section id="confession">
+
+  <!--
+    REPLACE THE PLACEHOLDER BELOW with her photo:
+    <img class="confession-photo" src="sakshi-main.jpg" alt="Sakshi">
+    And remove the .confession-photo-ph div.
+  -->
+  <!-- <div class="confession-photo-ph">🌸</div> -->
+  <img class="confession-photo" src="Memories/IMG_7795.JPG" alt="Sakshi">
+
+  <div class="confession-years">2020 — and every day since · Always you</div>
+  <h2 class="confession-title">I never really let go, Sakshi.</h2>
+  <div class="confession-letter">
+    <p>Dear Sakshi,</p>
+
+    <p>
+      Do you remember 2020? I do. Every single part of it. The conversations that went on past midnight, the way you used to laugh at things that weren't even funny, the way being near you felt like the world had finally slowed down. For a while, I had something I didn't know I had been searching for — I had you.
+    </p>
+
+    <p>
+      Then 2021 came, and something broke. Not loudly. Not with a fight that made it easier to forget. It just… quietly fell apart, the way the best things sometimes do, leaving no villain and no clean ending. Only distance. Only silence. Only two people who once meant everything to each other, suddenly becoming strangers with memories.
+    </p>
+
+    <p>
+      I told myself I would move on. And maybe I pretended to, for a while. But the truth — the honest truth — is that some part of me never left that time when you were mine and I was yours. Some part of me is still sitting in 2020, wondering what we could have been if things had gone differently.
+    </p>
+
+    <p>
+      Years have passed. I have watched seasons change, watched the world move, watched everyone around me fall in and out of love. And through all of it, your name has stayed — quietly, stubbornly — in the back of my mind. Not as a wound anymore. But as the softest, most honest feeling I have ever known.
+    </p>
+
+    <p>
+      You were not just someone I loved. You were the person who made me understand what love actually feels like. And even on the other side of a breakup, even after all this time, I want nothing but the very best for you — every single day.
+    </p>
+
+    <p>
+      If you're reading this, know that somewhere out there, someone still carries you gently. Not with possession. Not with sadness. Just with a warmth that never quite went away.
+    </p>
+
+    <p>Always, from someone who will always care —</p>
+  </div>
+  <p class="confession-sign">— yours, in whatever way you'll allow 🌸</p>
+</section>
+
+<footer>
+  <p>Made with years of quiet feelings &nbsp;·&nbsp; for Sakshi, always 💗</p>
+</footer>
+
+<script>
+// PETALS
+(function(){
+  const c = document.getElementById('petals');
+  const e = ['🌸','🌺','🌹','💗','💕','✿','❀'];
+  for(let i=0;i<18;i++){
+    const p = document.createElement('span');
+    p.className = 'petal';
+    p.textContent = e[Math.floor(Math.random()*e.length)];
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.animationDuration = (6+Math.random()*10) + 's';
+    p.style.animationDelay = (Math.random()*12) + 's';
+    p.style.fontSize = (14+Math.random()*14) + 'px';
+    c.appendChild(p);
+  }
+})();
+
+// NO → becomes YES on click
+function noBecomesYes(){
+  const btn = document.getElementById('noBtn');
+  btn.textContent = 'Yes 💗';
+  btn.className = 'btn-yes';
+  btn.onclick = showConfession;
+  setTimeout(showConfession, 600);
+}
+
+// SHOW CONFESSION
+function showConfession(){
+  const s = document.getElementById('confession');
+  s.classList.add('show');
+  s.scrollIntoView({ behavior: 'smooth' });
+  launchConfetti();
+}
+
+// CONFETTI
+function launchConfetti(){
+  const cols = ['#e8a0b0','#c0637a','#f9ecef','#c9936a','#f4d6de','#8b2252'];
+  for(let i=0;i<70;i++){
+    setTimeout(()=>{
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.left = Math.random()*100 + 'vw';
+      c.style.background = cols[Math.floor(Math.random()*cols.length)];
+      c.style.animationDelay = Math.random()*2 + 's';
+      c.style.animationDuration = (2+Math.random()*2) + 's';
+      c.style.borderRadius = Math.random()>0.5 ? '50%' : '2px';
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(), 4500);
+    }, i*35);
+  }
+}
+</script>
+</body>
+</html>
